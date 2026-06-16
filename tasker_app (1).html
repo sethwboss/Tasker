@@ -1,0 +1,1694 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full transition-all duration-300">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tasker - Premium Workspace</title>
+    
+    <!-- PWA Metadata -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Tasker">
+    
+    <!-- Installable Manifest via Base64 Data-URI -->
+    <link rel="manifest" href="data:application/json;base64,ewogICJuYW1lIjogIlRhc2tlciIsCiAgInNob3J0X25hbWUiOiAiVGFza2VyIiwKICAic3RhcnRfdXJsIjogIi4iLAogICJkaXNwbGF5IjogInN0YW5kYWxvbmUiLAogICJiYWNrZ3JvdW5kX2NvbG9yIjogIiMwOTA5MGIiLAogICJ0aGVtZV9jb2xvciI6ICIwNTk2NjkiLAogICJpY29ucyI6IFsKICAgIHsKICAgICAgInNyYyI6ICJkYXRhOmltYWdlL3N2Zyt4bWwsPHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAyNCAyNCcgZmlsbD0nbm9uZScgc3Ryb2tlPScjMDU5NjY5JyBzdHJva2Utd2lkdGg9JzInPjxwYXRoIGQ9J005IDVINTIyYTIgMiAwIDAwLTIgMnYxMmEyIDIgMCAwMDIgMmgyMGEyIDIgMCAwMDItMlY3YTIgMiAwIDAwLTItMmgtMk05IDVhMiAyIDAgMDAyIDJoMmEyIDIgMCAwMDItMk05IDVhMiAyIDAgMDEyLTJoMmEyIDIgMCAwMTIgMm0tNiA5bDIgMiA0LTQnLz48L3N2Zz4iLAogICAgICAic2l6ZXMiOiAiMTkyeDE5MiIsCiAgICAgICJ0eXBlIjogImltYWdlL3N2Zyt4bWwiCiAgICB9CiAgXQp9">
+
+    <!-- Tailwind CSS with custom configurations matching Gemini aesthetic -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        theme: {
+                            bg: 'var(--color-bg)',
+                            card: 'var(--color-card)',
+                            border: 'var(--color-border)',
+                            textMain: 'var(--color-text-main)',
+                            textMuted: 'var(--color-text-muted)',
+                            accent: 'var(--color-accent)',
+                            accentHover: 'var(--color-accent-hover)',
+                            accentMuted: 'var(--color-accent-muted)',
+                            accentText: 'var(--color-accent-text)',
+                            sidebar: 'var(--color-sidebar)',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                        display: ['Space Grotesk', 'Plus Jakarta Sans', 'sans-serif'],
+                    },
+                },
+            },
+        }
+    </script>
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Space Grotesk (Gemini/Google Aesthetic) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS variables definition on root element */
+        :root {
+            --color-bg: #09090b;
+            --color-card: #18181b;
+            --color-border: #27272a;
+            --color-text-main: #f4f4f5;
+            --color-text-muted: #a1a1aa;
+            --color-accent: #047857; /* Darkened to Emerald 700 */
+            --color-accent-hover: #065f46; /* Darkened to Emerald 800 */
+            --color-accent-muted: rgba(4, 120, 87, 0.1);
+            --color-accent-text: #34d399;
+            --color-sidebar: #0f0f11;
+        }
+
+        .theme-indigo-light {
+            --color-bg: #f8fafc;
+            --color-card: #ffffff;
+            --color-border: #e2e8f0;
+            --color-text-main: #0f172a;
+            --color-text-muted: #64748b;
+            --color-accent: #4338ca;
+            --color-accent-hover: #3730a3;
+            --color-accent-muted: rgba(67, 56, 202, 0.1);
+            --color-accent-text: #4338ca;
+            --color-sidebar: #f1f5f9;
+        }
+
+        .theme-cyber-sunset {
+            --color-bg: #0c0a09;
+            --color-card: #1c1917;
+            --color-border: #2e2a24;
+            --color-text-main: #fafaf9;
+            --color-text-muted: #a8a29e;
+            --color-accent: #ea580c;
+            --color-accent-hover: #c2410c;
+            --color-accent-muted: rgba(234, 88, 12, 0.1);
+            --color-accent-text: #f97316;
+            --color-sidebar: #14110f;
+        }
+
+        .theme-amethyst-orchid {
+            --color-bg: #0c0714;
+            --color-card: #140d24;
+            --color-border: #241a38;
+            --color-text-main: #f5f3f4;
+            --color-text-muted: #a78bfa;
+            --color-accent: #9333ea;
+            --color-accent-hover: #7e22ce;
+            --color-accent-muted: rgba(147, 51, 234, 0.1);
+            --color-accent-text: #c084fc;
+            --color-sidebar: #100a1c;
+        }
+
+        .theme-steel-crimson {
+            --color-bg: #0c0f12;
+            --color-card: #171d24;
+            --color-border: #262f3a;
+            --color-text-main: #f1f5f9;
+            --color-text-muted: #94a3b8;
+            --color-accent: #e11d48;
+            --color-accent-hover: #be123c;
+            --color-accent-muted: rgba(225, 29, 72, 0.1);
+            --color-accent-text: #fb7185;
+            --color-sidebar: #10141a;
+        }
+
+        .interactive-transition {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            background-color: var(--color-bg);
+            color: var(--color-text-main);
+        }
+    </style>
+</head>
+<body class="h-full font-sans antialiased flex flex-col md:flex-row min-h-screen selection:bg-theme-accent/30 selection:text-theme-accentText interactive-transition">
+
+    <!-- MOBILE STICKY HEADER -->
+    <header class="flex md:hidden h-16 items-center justify-between px-6 bg-theme-sidebar border-b border-theme-border sticky top-0 z-30 interactive-transition shadow-lg">
+        <div class="flex items-center space-x-3">
+            <div class="p-1.5 bg-theme-accentMuted border border-theme-border rounded-xl text-theme-accent">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2-2 2 0 00-2-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
+                </svg>
+            </div>
+            <span class="text-xl font-bold tracking-tight text-theme-textMain font-display">Tasker</span>
+        </div>
+        
+        <button onclick="toggleMobileMenu()" class="p-2 rounded-xl bg-theme-card border border-theme-border hover:border-theme-accent text-theme-textMain cursor-pointer focus:outline-none focus:ring-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+            </svg>
+        </button>
+    </header>
+
+    <!-- MOBILE BACKDROP FILTER OVERLAY -->
+    <div id="sidebar-backdrop" onclick="toggleMobileMenu()" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-40 md:hidden interactive-transition"></div>
+
+    <!-- LEFT SIDEBAR -->
+    <aside id="sidebar-container" class="fixed inset-y-0 left-0 w-80 bg-theme-sidebar border-r border-theme-border p-6 flex flex-col justify-between shrink-0 interactive-transition z-50 overflow-y-auto transform -translate-x-full md:translate-x-0 md:h-screen md:fixed md:left-0 md:top-0">
+        <div class="space-y-8">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="p-2 bg-theme-accentMuted border border-theme-border rounded-xl interactive-transition text-theme-accent">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2-2 2 0 00-2-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
+                        </svg>
+                    </div>
+                    <span class="text-2xl font-bold tracking-tight text-theme-textMain font-display">Tasker</span>
+                </div>
+                <button onclick="toggleMobileMenu()" class="p-1.5 rounded-lg hover:bg-theme-card md:hidden text-theme-textMuted hover:text-theme-textMain cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <!-- Theme Switcher -->
+            <div class="space-y-3">
+                <h3 class="text-[11px] font-bold text-theme-textMuted uppercase tracking-wider">Theme</h3>
+                <div class="relative">
+                    <button 
+                        onclick="toggleThemeDropdown()" 
+                        id="theme-switcher-btn"
+                        class="flex items-center justify-between w-full px-3 py-2.5 rounded-xl bg-theme-card border border-theme-border text-xs font-semibold hover:border-theme-accent transition-all cursor-pointer shadow-lg text-theme-textMain focus:outline-none focus:ring-0"
+                    >
+                        <div class="flex items-center space-x-2">
+                            <span id="theme-active-dot" class="w-2.5 h-2.5 rounded-full bg-theme-accent inline-block"></span>
+                            <span id="theme-active-label">Emerald</span>
+                        </div>
+                        <svg class="w-4 h-4 text-theme-textMuted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </button>
+                    
+                    <div id="theme-dropdown" class="hidden absolute left-0 right-0 mt-2 rounded-xl bg-theme-card border border-theme-border shadow-2xl p-2 z-50 space-y-1">
+                        <button onclick="setTheme('emerald', 'Emerald')" class="w-full text-left px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center space-x-2 hover:bg-theme-accentMuted text-theme-textMain transition-all">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                            <span>Emerald</span>
+                        </button>
+                        <button onclick="setTheme('indigo', 'Indigo')" class="w-full text-left px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center space-x-2 hover:bg-theme-accentMuted text-theme-textMain transition-all">
+                            <span class="w-2.5 h-2.5 rounded-full bg-indigo-600"></span>
+                            <span>Indigo</span>
+                        </button>
+                        <button onclick="setTheme('orange', 'Cyber Sunset')" class="w-full text-left px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center space-x-2 hover:bg-theme-accentMuted text-theme-textMain transition-all">
+                            <span class="w-2.5 h-2.5 rounded-full bg-orange-500"></span>
+                            <span>Cyber Sunset</span>
+                        </button>
+                        <button onclick="setTheme('purple', 'Amethyst Orchid')" class="w-full text-left px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center space-x-2 hover:bg-theme-accentMuted text-theme-textMain transition-all">
+                            <span class="w-2.5 h-2.5 rounded-full bg-purple-500"></span>
+                            <span>Amethyst Orchid</span>
+                        </button>
+                        <button onclick="setTheme('rose', 'Steel Crimson')" class="w-full text-left px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center space-x-2 hover:bg-theme-accentMuted text-theme-textMain transition-all">
+                            <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+                            <span>Steel Crimson</span>
+                        </button>
+                        <div class="h-[1px] bg-theme-border my-1"></div>
+                        <button onclick="openCustomThemeModal()" class="w-full text-left px-3 py-1.5 rounded-lg text-xs font-bold text-theme-accentText hover:bg-theme-accentMuted flex items-center space-x-2 transition-all">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path>
+                            </svg>
+                            <span>Custom Theme...</span>
+                        </button>
+                    </div>
+                </div>
+
+                <button 
+                    onclick="toggleLightDarkMode()" 
+                    id="light-dark-toggle-btn"
+                    class="w-full mt-2 h-11 flex items-center justify-center space-x-2 px-3 py-2.5 rounded-xl bg-theme-card border border-theme-border text-xs font-bold hover:border-theme-accent transition-all cursor-pointer shadow-lg text-theme-textMain focus:outline-none"
+                >
+                    <svg class="w-4 h-4 text-theme-textMuted" fill="none" stroke="currentColor" viewBox="0 0 24 24" id="light-dark-toggle-icon"></svg>
+                    <span id="light-dark-toggle-text">Light Mode</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- BOTTOM CONSOLE: Sync Rules & Platforms -->
+        <div class="mt-8 pt-6 border-t border-theme-border space-y-5">
+            <div class="space-y-2">
+                <p class="text-[11px] text-theme-textMuted leading-relaxed font-semibold">Sync to save your tasks across all devices.</p>
+                
+                <!-- Authentic Google Brand Specification Portal Signin Layout -->
+                <div id="auth-unlogged-panel" class="space-y-3">
+                    <button id="google-login-btn" class="w-full h-11 flex items-center justify-center space-x-3 px-4 bg-theme-bg border border-theme-border hover:border-theme-accent hover:text-theme-accentText text-theme-textMain rounded-xl text-xs font-bold transition-all cursor-pointer active:scale-95 shadow-md">
+                        <div class="flex items-center justify-center w-5 h-5 bg-white rounded-md shrink-0">
+                            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24">
+                                <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                                <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                                <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l3.66-2.85z"/>
+                                <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.85c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                            </svg>
+                        </div>
+                        <span class="font-semibold tracking-tight">Sync with Google</span>
+                    </button>
+                    <button id="email-login-btn" class="w-full h-11 flex items-center justify-center space-x-2.5 px-4 bg-theme-bg border border-theme-border hover:border-theme-accent hover:text-theme-accentText text-theme-textMain rounded-xl text-xs font-bold transition-all cursor-pointer active:scale-95 shadow-md">
+                        <svg class="w-4 h-4 text-theme-textMuted group-hover:text-theme-accentText transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                        </svg>
+                        <span class="font-semibold tracking-tight">Sync with Email</span>
+                    </button>
+                </div>
+
+                <!-- Active Cloud Sync Status -->
+                <div id="auth-logged-panel" class="hidden p-3 bg-theme-card border border-theme-border rounded-xl space-y-2.5 shadow-lg">
+                    <div class="flex items-center space-x-2">
+                        <div class="relative">
+                            <div class="w-7 h-7 rounded-full bg-theme-accent text-white font-bold flex items-center justify-center text-xs uppercase" id="user-avatar">U</div>
+                            <span class="absolute bottom-0 right-0 w-2 h-2 bg-emerald-500 border border-theme-card rounded-full"></span>
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <h4 id="user-display-name" class="text-[11px] font-bold text-theme-textMain truncate">User</h4>
+                            <p id="user-display-email" class="text-[9px] text-theme-textMuted truncate">user@email.com</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between text-[9px] bg-theme-bg/50 px-2 py-1 rounded-lg border border-theme-border">
+                        <span class="text-theme-accentText flex items-center"><span class="w-1.5 h-1.5 bg-theme-accent rounded-full animate-ping mr-1"></span> Live Cloud</span>
+                        <button id="signout-btn" class="text-rose-400 font-bold hover:underline cursor-pointer">Sign Out</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="h-1"></div> <!-- Vertical padding boost between sync and install app -->
+
+            <button 
+                onclick="triggerAppInstall()" 
+                id="app-install-btn"
+                class="flex items-center justify-center space-x-2 w-full h-11 px-4 rounded-xl bg-theme-accent text-white hover:bg-theme-accentHover text-xs font-bold transition-all shadow-lg active:scale-95 cursor-pointer"
+            >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                </svg>
+                <span>Install App</span>
+            </button>
+
+            <div id="install-instructions" class="hidden rounded-xl bg-theme-card border border-theme-border p-3 text-[11px] space-y-2">
+                <div class="flex items-center justify-between">
+                    <span class="font-bold text-theme-textMain">How to Install</span>
+                    <button onclick="closeInstallInstructions()" class="text-theme-textMuted hover:text-theme-textMain">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    </button>
+                </div>
+                <ul class="space-y-1 list-disc pl-4 text-theme-textMuted text-[10px]">
+                    <li><strong>Chrome/Edge:</strong> Click the screen-install icon in your URL address bar.</li>
+                    <li><strong>Safari:</strong> Click <em>Share</em> then <em>Add to Home Screen</em>.</li>
+                </ul>
+            </div>
+        </div>
+    </aside>
+
+    <!-- RIGHT CONTENT WORKSPACE -->
+    <main class="flex-grow md:ml-80 py-8 px-4 sm:px-6 lg:px-8 overflow-y-auto h-auto">
+        <div class="max-w-2xl mx-auto space-y-6">
+            
+            <div class="p-1 bg-theme-card border border-theme-border rounded-xl flex items-center justify-between shadow-md interactive-transition">
+                <button 
+                    id="tab-tasks-btn"
+                    onclick="switchTab('tasks')" 
+                    class="w-1/2 flex items-center justify-center py-2.5 px-3 rounded-lg text-sm font-semibold transition-all duration-200 bg-theme-accent text-white shadow-sm cursor-pointer"
+                >
+                    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2-2 2 0 00-2-2M9 5a2 2 0 002 2h2a2 2 0 002-2"></path>
+                    </svg>
+                    <span>Tasks</span>
+                </button>
+                <button 
+                    id="tab-calendar-btn"
+                    onclick="switchTab('calendar')" 
+                    class="w-1/2 flex items-center justify-center py-2.5 px-3 rounded-lg text-sm font-semibold text-theme-textMuted hover:text-theme-textMain transition-all duration-200 cursor-pointer"
+                >
+                    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                    </svg>
+                    <span>Calendar</span>
+                </button>
+            </div>
+
+            <!-- Weekly Completion readout -->
+            <div class="bg-theme-card border border-theme-border rounded-2xl p-5 shadow-xl interactive-transition">
+                <div class="flex items-center justify-between text-xs font-semibold text-theme-textMuted mb-2.5">
+                    <span class="tracking-wider uppercase">WEEKLY COMPLETION</span>
+                    <span id="progress-text" class="text-theme-accentText font-bold">0% Completed (0 / 0)</span>
+                </div>
+                <div class="w-full bg-theme-bg h-5 rounded-full overflow-hidden border border-theme-border relative flex items-center shadow-inner">
+                    <div id="progress-bar" class="bg-theme-accent h-full w-0 rounded-full interactive-transition shadow-[0_0_15px_rgba(4,120,87,0.3)] flex items-center justify-end"></div>
+                </div>
+            </div>
+
+            <!-- Toast notification messages -->
+            <div id="toast" class="hidden fixed top-4 right-4 z-50 flex items-center p-4 bg-theme-card border border-theme-accent/30 text-theme-textMain text-sm rounded-xl shadow-2xl transition-all duration-300 transform translate-y-[-20px] opacity-0 max-w-sm">
+                <div class="mr-3 text-theme-accentText flex-shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                </div>
+                <div id="toast-message">Task updated!</div>
+            </div>
+
+            <!-- SECTION 1: Checklist Standard Manager -->
+            <div id="tasks-section" class="space-y-6">
+                <!-- Create task menu input container -->
+                <div class="bg-theme-card/95 rounded-2xl shadow-xl border border-theme-border p-6 interactive-transition">
+                    <form id="task-form" class="space-y-4" onsubmit="handleTaskSubmit(event)">
+                        <div>
+                            <label for="task-input" class="block text-xs font-semibold text-theme-textMuted uppercase tracking-wider mb-2">Create Task</label>
+                            <input 
+                                type="text" 
+                                id="task-input" 
+                                required 
+                                placeholder="Capture tasks..." 
+                                class="block w-full rounded-xl border border-theme-border bg-theme-bg px-4 py-3 text-theme-textMain placeholder-theme-textMuted focus:border-theme-accent focus:bg-theme-bg focus:ring-2 focus:ring-theme-accentMuted transition-all outline-none text-sm mb-3.5"
+                            >
+                            
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
+                                <!-- Custom Date Picker -->
+                                <div class="relative space-y-2">
+                                    <label class="block text-xs font-semibold text-theme-textMuted uppercase tracking-wider">Due Date</label>
+                                    <button type="button" id="due-date-trigger" onclick="toggleDueCalDropdown()" class="flex items-center justify-between w-full h-11 px-3 rounded-xl bg-theme-bg border border-theme-border hover:border-theme-accent hover:bg-theme-accentMuted/10 transition-all text-xs text-theme-textMain cursor-pointer">
+                                        <span id="due-date-selected-label">June 2, 2026</span>
+                                        <svg class="w-4 h-4 text-theme-textMuted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                        </svg>
+                                    </button>
+                                    
+                                    <div id="due-calendar-panel" class="hidden absolute left-0 right-0 mt-1 bg-theme-card border border-theme-border rounded-2xl p-3 shadow-2xl z-50 space-y-3 min-w-[240px]">
+                                        <div class="flex items-center justify-between">
+                                            <button type="button" onclick="changeDueCalMonth(-1)" class="p-1 rounded-lg border border-theme-border hover:border-theme-accent text-theme-textMuted hover:text-theme-textMain transition-all cursor-pointer">
+                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                                                </svg>
+                                            </button>
+                                            <span id="due-cal-month-year" class="text-xs font-bold text-theme-textMain">June 2026</span>
+                                            <button type="button" onclick="changeDueCalMonth(1)" class="p-1 rounded-lg border border-theme-border hover:border-theme-accent text-theme-textMuted hover:text-theme-textMain transition-all cursor-pointer">
+                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                                </svg>
+                                            </button>
+                                        </div>
+                                        <div class="grid grid-cols-7 gap-1 text-center text-[9px] font-bold text-theme-textMuted uppercase tracking-wider">
+                                            <div>Su</div><div>Mo</div><div>Tu</div><div>We</div><div>Th</div><div>Fr</div><div>Sa</div>
+                                        </div>
+                                        <div id="due-calendar-grid" class="grid grid-cols-7 gap-1 text-center"></div>
+                                    </div>
+                                    <input type="hidden" id="task-date" value="2026-06-02">
+                                </div>
+
+                                <!-- Custom Repeat Picker -->
+                                <div class="relative space-y-2">
+                                    <label class="block text-xs font-semibold text-theme-textMuted uppercase tracking-wider">Repeat</label>
+                                    <button type="button" id="repeat-dropdown-trigger" onclick="toggleRepeatDropdown()" class="flex items-center justify-between w-full h-11 px-3 rounded-xl bg-theme-bg border border-theme-border hover:border-theme-accent hover:bg-theme-accentMuted/10 transition-all text-xs text-theme-textMain cursor-pointer font-semibold">
+                                        <span id="repeat-selected-label">No Repeat</span>
+                                        <svg class="w-4 h-4 text-theme-textMuted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                        </svg>
+                                    </button>
+                                    <div id="repeat-dropdown-panel" class="hidden absolute left-0 right-0 mt-1 bg-theme-card border border-theme-border rounded-2xl p-2 shadow-2xl z-50 space-y-1">
+                                        <button type="button" onclick="selectRepeatOption('none', 'No Repeat')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold hover:bg-theme-accentMuted text-theme-textMain transition-all">No Repeat</button>
+                                        <button type="button" onclick="selectRepeatOption('daily', 'Daily')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold hover:bg-theme-accentMuted text-theme-textMain transition-all">Daily</button>
+                                        <button type="button" onclick="selectRepeatOption('weekly', 'Weekly')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold hover:bg-theme-accentMuted text-theme-textMain transition-all">Weekly</button>
+                                        <button type="button" onclick="selectRepeatOption('monthly', 'Monthly')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold hover:bg-theme-accentMuted text-theme-textMain transition-all">Monthly</button>
+                                        <button type="button" onclick="selectRepeatOption('custom', 'Custom...')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold hover:bg-theme-accentMuted text-theme-textMain transition-all font-bold">Custom...</button>
+                                    </div>
+                                    <input type="hidden" id="task-repeat" value="none">
+                                </div>
+
+                                <!-- Priority Selector -->
+                                <div class="space-y-2">
+                                    <label class="block text-xs font-semibold text-theme-textMuted uppercase tracking-wider">Priority</label>
+                                    <div class="grid grid-cols-3 gap-1 bg-theme-bg p-1 h-11 items-center rounded-xl border border-theme-border text-center">
+                                        <button type="button" onclick="setFormPriority('low')" id="prio-low" class="h-8 text-[10px] font-bold rounded-lg transition-all bg-theme-accentMuted text-theme-accentText border border-transparent cursor-pointer focus:outline-none">Low</button>
+                                        <button type="button" onclick="setFormPriority('med')" id="prio-med" class="h-8 text-[10px] font-bold rounded-lg transition-all text-theme-textMuted border border-transparent cursor-pointer focus:outline-none">Med</button>
+                                        <button type="button" onclick="setFormPriority('high')" id="prio-high" class="h-8 text-[10px] font-bold rounded-lg transition-all text-theme-textMuted border border-transparent cursor-pointer focus:outline-none">High</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Custom Rules expansion menu -->
+                            <div id="custom-days-wrapper" class="hidden mt-3 p-4 bg-theme-bg border border-theme-border rounded-2xl space-y-4">
+                                <div class="flex items-center justify-between border-b border-theme-border pb-2 relative">
+                                    <span class="block text-[10px] font-bold text-theme-textMuted uppercase tracking-wider font-semibold">Custom Repeat Type</span>
+                                    <div class="relative inline-block text-left">
+                                        <button type="button" id="custom-type-trigger" onclick="toggleCustomTypeDropdown()" class="flex items-center justify-between space-x-2 px-3 py-1.5 rounded-xl bg-theme-card border border-theme-border text-[10px] font-bold text-theme-textMain hover:border-theme-accent transition-all cursor-pointer">
+                                            <span id="custom-type-label">Certain Days of Week</span>
+                                            <svg class="w-3.5 h-3.5 text-theme-textMuted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                            </svg>
+                                        </button>
+                                        <div id="custom-type-panel" class="hidden absolute right-0 mt-1 w-48 rounded-2xl bg-theme-card border border-theme-border shadow-2xl p-2 z-50 space-y-1">
+                                            <button type="button" onclick="selectCustomType('weekly')" class="w-full text-left px-2.5 py-1.5 rounded-xl text-[10px] font-bold hover:bg-theme-accentMuted text-theme-textMain transition-all">Certain Days of Week</button>
+                                            <button type="button" onclick="selectCustomType('monthly')" class="w-full text-left px-2.5 py-1.5 rounded-xl text-[10px] font-bold hover:bg-theme-accentMuted text-theme-textMain transition-all">Day of the Month (e.g. 7th)</button>
+                                            <button type="button" onclick="selectCustomType('interval')" class="w-full text-left px-2.5 py-1.5 rounded-xl text-[10px] font-bold hover:bg-theme-accentMuted text-theme-textMain transition-all">Interval</button>
+                                        </div>
+                                    </div>
+                                    <input type="hidden" id="custom-type" value="weekly">
+                                </div>
+
+                                <div id="custom-weekly-panel" class="space-y-2">
+                                    <span class="block text-[10px] font-bold text-theme-textMuted uppercase tracking-wider">Select Days of Week</span>
+                                    <div class="grid grid-cols-7 gap-1">
+                                        <button type="button" onclick="toggleCustomWeekday(0)" id="c-day-0" class="py-1 text-xs rounded bg-theme-card text-theme-textMuted border border-theme-border font-medium hover:border-theme-accent transition-all cursor-pointer">S</button>
+                                        <button type="button" onclick="toggleCustomWeekday(1)" id="c-day-1" class="py-1 text-xs rounded bg-theme-card text-theme-textMuted border border-theme-border font-medium hover:border-theme-accent transition-all cursor-pointer">M</button>
+                                        <button type="button" onclick="toggleCustomWeekday(2)" id="c-day-2" class="py-1 text-xs rounded bg-theme-card text-theme-textMuted border border-theme-border font-medium hover:border-theme-accent transition-all cursor-pointer">T</button>
+                                        <button type="button" onclick="toggleCustomWeekday(3)" id="c-day-3" class="py-1 text-xs rounded bg-theme-card text-theme-textMuted border border-theme-border font-medium hover:border-theme-accent transition-all cursor-pointer">W</button>
+                                        <button type="button" onclick="toggleCustomWeekday(4)" id="c-day-4" class="py-1 text-xs rounded bg-theme-card text-theme-textMuted border border-theme-border font-medium hover:border-theme-accent transition-all cursor-pointer">T</button>
+                                        <button type="button" onclick="toggleCustomWeekday(5)" id="c-day-5" class="py-1 text-xs rounded bg-theme-card text-theme-textMuted border border-theme-border font-medium hover:border-theme-accent transition-all cursor-pointer">F</button>
+                                        <button type="button" onclick="toggleCustomWeekday(6)" id="c-day-6" class="py-1 text-xs rounded bg-theme-card text-theme-textMuted border border-theme-border font-medium hover:border-theme-accent transition-all cursor-pointer">S</button>
+                                    </div>
+                                </div>
+
+                                <div id="custom-monthly-panel" class="hidden space-y-2">
+                                    <span class="block text-[10px] font-bold text-theme-textMuted uppercase tracking-wider">Day of Month</span>
+                                    <div class="flex items-center space-x-2">
+                                        <span class="text-xs text-theme-textMuted font-semibold">Repeat on the</span>
+                                        <input 
+                                            type="number" 
+                                            id="custom-monthly-day" 
+                                            min="1" max="31" value="7"
+                                            class="w-16 rounded-xl border border-theme-border bg-theme-card px-3 py-1.5 text-theme-textMain focus:border-theme-accent focus:ring-1 focus:ring-theme-accent outline-none text-xs text-center"
+                                        >
+                                        <span class="text-xs text-theme-textMuted font-semibold">day of each month.</span>
+                                    </div>
+                                </div>
+
+                                <div id="custom-interval-panel" class="hidden space-y-2">
+                                    <span class="block text-[10px] font-bold text-theme-textMuted uppercase tracking-wider font-semibold">Interval</span>
+                                    <div class="flex flex-col space-y-1">
+                                        <span class="text-[10px] font-semibold text-theme-textMuted">Every</span>
+                                        <div class="flex items-center space-x-2">
+                                            <input 
+                                                type="number" 
+                                                id="custom-interval" 
+                                                min="1" value="1" 
+                                                class="w-14 h-9 rounded-lg border border-theme-border bg-theme-card px-2.5 py-1 text-center text-xs text-theme-textMain focus:border-theme-accent outline-none"
+                                            >
+                                            <select id="custom-interval-unit" class="bg-theme-card border border-theme-border text-xs rounded-lg px-2 h-9 text-theme-textMain outline-none cursor-pointer">
+                                                <option value="days">Days</option>
+                                                <option value="weeks">Weeks</option>
+                                                <option value="months">Months</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- End Date Dropdown -->
+                            <div id="end-date-wrapper" class="hidden mt-3 space-y-2">
+                                <label class="block text-xs font-semibold text-theme-textMuted uppercase tracking-wider">End Date (Stop repeating after)</label>
+                                <button type="button" onclick="toggleMiniCalDropdown()" id="mini-cal-trigger" class="flex items-center justify-between w-full h-11 px-3 rounded-xl bg-theme-bg border border-theme-border hover:border-theme-accent hover:bg-theme-accentMuted/10 transition-all text-xs text-theme-textMain cursor-pointer font-semibold font-sans">
+                                    <span id="mini-cal-selected-label">No End Date Selected</span>
+                                    <svg class="w-4 h-4 text-theme-textMuted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                    </svg>
+                                </button>
+                                
+                                <div id="mini-calendar-panel" class="hidden bg-theme-card border border-theme-border rounded-xl p-3 shadow-2xl space-y-3 z-50 relative">
+                                    <div class="flex items-center justify-between">
+                                        <button type="button" onclick="changeMiniCalMonth(-1)" class="p-1 rounded-lg border border-theme-border hover:border-theme-accent text-theme-textMuted hover:text-theme-textMain transition-all cursor-pointer">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                                            </svg>
+                                        </button>
+                                        <span id="mini-cal-month-year" class="text-xs font-bold text-theme-textMain">June 2026</span>
+                                        <button type="button" onclick="changeMiniCalMonth(1)" class="p-1 rounded-lg border border-theme-border hover:border-theme-accent text-theme-textMuted hover:text-theme-textMain transition-all cursor-pointer">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <div class="grid grid-cols-7 gap-1 text-center text-[9px] font-bold text-theme-textMuted uppercase tracking-wider">
+                                        <div>Su</div><div>Mo</div><div>Tu</div><div>We</div><div>Th</div><div>Fr</div><div>Sa</div>
+                                    </div>
+                                    <div id="mini-calendar-grid" class="grid grid-cols-7 gap-1 text-center font-display"></div>
+                                    <div class="flex justify-end pt-1">
+                                        <button type="button" onclick="clearMiniCalSelection()" class="text-[10px] text-red-400 hover:underline font-semibold cursor-pointer">Clear Selection</button>
+                                    </div>
+                                </div>
+                                <input type="hidden" id="task-end-date" value="">
+                            </div>
+                        </div>
+
+                        <button 
+                            type="submit" 
+                            class="w-full h-11 flex justify-center items-center border border-transparent rounded-xl text-sm font-semibold text-white bg-theme-accent hover:bg-theme-accentHover focus:outline-none focus:ring-0 transition-colors shadow-sm active:scale-[0.98] cursor-pointer"
+                        >
+                            <span>Add Task</span>
+                            <svg class="ml-2 -mr-1 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+
+                <div class="relative">
+                    <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
+                        <svg class="h-4 w-4 text-theme-textMuted" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg>
+                    </div>
+                    <input 
+                        type="text" 
+                        id="search-input" 
+                        oninput="handleSearch(this.value)" 
+                        placeholder="Search tasks..." 
+                        class="block w-full pl-10 pr-4 py-2.5 rounded-xl border border-theme-border bg-theme-card text-theme-textMain placeholder-theme-textMuted focus:border-theme-accent focus:bg-theme-card focus:ring-1 focus:ring-theme-accent transition-all outline-none text-xs interactive-transition"
+                    >
+                </div>
+
+                <div class="p-1 bg-theme-card border border-theme-border rounded-xl flex items-center justify-between shadow-sm interactive-transition">
+                    <button onclick="setFilter('all')" id="filter-all" class="w-1/3 py-2 text-xs font-bold rounded-lg transition-all bg-theme-accent text-white shadow-sm cursor-pointer">All</button>
+                    <button onclick="setFilter('active')" id="filter-active" class="w-1/3 py-2 text-xs font-semibold text-theme-textMuted hover:text-theme-textMain transition-all cursor-pointer">Active</button>
+                    <button onclick="setFilter('completed')" id="filter-completed" class="w-1/3 py-2 text-xs font-semibold text-theme-textMuted hover:text-theme-textMain transition-all cursor-pointer">Completed</button>
+                </div>
+
+                <div class="flex items-center justify-end text-xs px-2 text-theme-textMuted font-semibold">
+                    <button 
+                        onclick="clearCompleted()" 
+                        id="clear-completed-btn" 
+                        class="hidden text-theme-textMuted hover:text-red-400 flex items-center space-x-1 transition-colors cursor-pointer"
+                    >
+                        <span>Clear Completed</span>
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <div id="task-container" class="space-y-3"></div>
+            </div>
+
+            <!-- SECTION 2: Calendar Viewer -->
+            <div id="calendar-section" class="hidden space-y-6">
+                <div class="bg-theme-card border border-theme-border rounded-2xl p-5 shadow-xl interactive-transition">
+                    <div class="flex flex-col items-center space-y-4">
+                        <div class="flex items-center justify-between w-full">
+                            <button onclick="changeMonth(-1)" class="p-1.5 rounded-lg border border-theme-border hover:border-theme-accent text-theme-textMuted hover:text-theme-textMain transition-all cursor-pointer">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                                </svg>
+                            </button>
+                            <h3 id="calendar-month-year" class="text-xl font-extrabold tracking-tight text-theme-textMain font-display">June 2026</h3>
+                            <button onclick="changeMonth(1)" class="p-1.5 rounded-lg border border-theme-border hover:border-theme-accent text-theme-textMuted hover:text-theme-textMain transition-all cursor-pointer">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        
+                        <div class="flex items-center justify-center space-x-2 w-full border-t border-theme-border pt-3">
+                            <button onclick="focusToday()" id="cal-today-btn" class="px-3 py-1.5 rounded-lg border border-theme-border bg-theme-card hover:bg-theme-accentMuted hover:border-theme-accent text-xs font-bold text-theme-accent transition-all cursor-pointer shadow">Today</button>
+                            <button onclick="selectFullMonth()" class="px-3 py-1.5 rounded-lg border border-theme-border bg-theme-card hover:bg-theme-accentMuted hover:border-theme-accent text-xs font-semibold text-theme-textMuted hover:text-theme-textMain transition-all cursor-pointer shadow">Select Month</button>
+                            <button onclick="clearSelectedDates()" class="px-3 py-1.5 rounded-lg border border-theme-border bg-theme-card hover:bg-zinc-800 text-xs font-semibold text-theme-textMuted hover:text-theme-textMain transition-all cursor-pointer shadow">Clear Selected</button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-bold text-theme-textMuted uppercase tracking-wider mb-2 mt-4">
+                        <div>Su</div><div>Mo</div><div>Tu</div><div>We</div><div>Th</div><div>Fr</div><div>Sa</div>
+                    </div>
+                    <div id="calendar-grid" class="grid grid-cols-7 gap-1"></div>
+                </div>
+
+                <div class="p-1 bg-theme-card border border-theme-border rounded-xl flex items-center justify-between text-xs font-semibold text-theme-textMuted shadow-lg font-sans">
+                    <button id="scope-selected" onclick="changeCalendarScope('selected')" class="w-1/4 py-1.5 text-center rounded-lg bg-theme-accent text-white font-bold transition-all cursor-pointer">Selected</button>
+                    <button id="scope-week" onclick="changeCalendarScope('week')" class="w-1/4 py-1.5 text-center rounded-lg hover:text-theme-textMain transition-all cursor-pointer">Week</button>
+                    <button id="scope-month" onclick="changeCalendarScope('month')" class="w-1/4 py-1.5 text-center rounded-lg hover:text-theme-textMain transition-all cursor-pointer">Month</button>
+                    <button id="scope-all" onclick="changeCalendarScope('all')" class="w-1/4 py-1.5 text-center rounded-lg hover:text-theme-textMain transition-all cursor-pointer">All Tasks</button>
+                </div>
+
+                <div class="space-y-3">
+                    <div class="text-xs font-semibold text-theme-textMuted px-2 flex items-center justify-between">
+                        <span id="selected-agenda-title">History</span>
+                        <span class="text-[10px] text-theme-accentText bg-theme-accentMuted border border-theme-accent/20 px-2 py-0.5 rounded-full font-sans" id="calendar-selected-count">1 Day Selected</span>
+                    </div>
+                    <div id="calendar-task-container" class="space-y-3 font-sans"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- CUSTOM THEME CREATOR -->
+    <div id="custom-theme-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-theme-card border border-theme-border w-full max-w-sm rounded-2xl shadow-2xl p-6 space-y-6">
+            <div class="flex items-center justify-between">
+                <h3 class="text-sm font-black text-theme-textMain uppercase tracking-wider">Custom Theme Creator</h3>
+                <button onclick="closeCustomThemeModal()" class="text-theme-textMuted hover:text-theme-textMain transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <div class="space-y-2">
+                <span class="block text-xs font-bold text-theme-textMuted uppercase tracking-wider">Background Mode</span>
+                <div class="grid grid-cols-2 gap-2 bg-theme-bg p-1 rounded-xl border border-theme-border">
+                    <button id="custom-base-dark" onclick="setCustomBase('dark')" class="py-1.5 text-xs font-bold rounded-lg transition-all cursor-pointer bg-theme-card text-theme-accentText border border-theme-border">Dark Base</button>
+                    <button id="custom-base-light" onclick="setCustomBase('light')" class="py-1.5 text-xs font-bold rounded-lg transition-all cursor-pointer text-theme-textMuted">Light Base</button>
+                </div>
+            </div>
+            <div class="space-y-2">
+                <span class="block text-xs font-bold text-theme-textMuted uppercase tracking-wider">Accent Color</span>
+                <div class="grid grid-cols-5 gap-2">
+                    <button onclick="setCustomAccent('#10b981')" class="h-8 rounded-lg bg-emerald-500 border border-white/20 hover:scale-105 active:scale-95 transition-all cursor-pointer"></button>
+                    <button onclick="setCustomAccent('#3b82f6')" class="h-8 rounded-lg bg-blue-500 border border-white/20 hover:scale-105 active:scale-95 transition-all cursor-pointer"></button>
+                    <button onclick="setCustomAccent('#a855f7')" class="h-8 rounded-lg bg-purple-500 border border-white/20 hover:scale-105 active:scale-95 transition-all cursor-pointer"></button>
+                    <button onclick="setCustomAccent('#f43f5e')" class="h-8 rounded-lg bg-rose-500 border border-white/20 hover:scale-105 active:scale-95 transition-all cursor-pointer"></button>
+                    <button onclick="setCustomAccent('#f97316')" class="h-8 rounded-lg bg-orange-500 border border-white/20 hover:scale-105 active:scale-95 transition-all cursor-pointer"></button>
+                </div>
+                <div class="flex items-center space-x-2 pt-2">
+                    <input type="color" id="custom-accent-picker" oninput="setCustomAccent(this.value)" class="w-8 h-8 rounded border-0 bg-transparent cursor-pointer">
+                    <span class="text-xs font-bold text-theme-textMain">Other Color...</span>
+                </div>
+            </div>
+            <div class="flex space-x-3 pt-2">
+                <button onclick="closeCustomThemeModal()" class="w-1/2 py-2.5 rounded-xl border border-theme-border text-xs font-semibold text-theme-textMuted hover:text-theme-textMain transition-all cursor-pointer">Cancel</button>
+                <button onclick="saveAndApplyCustomTheme()" class="w-1/2 py-2.5 rounded-xl bg-theme-accent hover:bg-theme-accentHover text-xs font-bold text-white transition-all shadow-lg cursor-pointer">Apply Theme</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MOCK SYNCHRONIZATION BACKUP MODALS -->
+    <div id="auth-sync-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-theme-card border border-theme-border w-full max-sm rounded-2xl shadow-2xl p-6 space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 id="auth-modal-title" class="text-sm font-black text-theme-textMain uppercase tracking-wider font-display">Sync with Account</h3>
+                <button onclick="closeAuthModal()" class="text-theme-textMuted hover:text-theme-textMain transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <p id="auth-modal-desc" class="text-xs text-theme-textMuted">Choose an email to simulate multi-device task restoration.</p>
+            <form id="auth-form" class="space-y-3" onsubmit="handleAuthSubmit(event)">
+                <div>
+                    <label for="auth-email" class="block text-[10px] font-semibold text-theme-textMuted uppercase tracking-wider mb-1">Email Address</label>
+                    <input 
+                        type="email" 
+                        id="auth-email" 
+                        required 
+                        placeholder="e.g. workspace@tasker.com" 
+                        class="block w-full rounded-xl border border-theme-border bg-theme-bg px-3 py-2 text-theme-textMain placeholder-theme-textMuted text-xs focus:ring-1 focus:ring-theme-accent outline-none"
+                    >
+                </div>
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-theme-accent hover:bg-theme-accentHover text-xs font-bold text-white transition-all shadow-lg active:scale-95 cursor-pointer">Link & Sync Data</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Cloud Conflict Resolution Modal -->
+    <div id="cloud-merge-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90 backdrop-blur-md">
+        <div class="bg-theme-card border border-theme-border w-full max-w-md rounded-2xl shadow-2xl p-6 space-y-4">
+            <h3 class="text-sm font-black text-theme-textMain uppercase tracking-wider text-emerald-400">Database Synced Successfully!</h3>
+            <p class="text-xs text-theme-textMuted">We detected existing offline tasks on this device. How would you like to handle them?</p>
+            <div class="p-3 bg-theme-bg border border-theme-border rounded-xl text-xs space-y-1.5">
+                <p class="font-bold text-theme-textMain">Synchronization Rules:</p>
+                <ul class="list-disc pl-4 text-theme-textMuted text-[11px] space-y-1 font-semibold">
+                    <li><strong class="text-theme-accentText font-bold">Merge Tasks:</strong> Combine offline tasks with your saved cloud databases.</li>
+                    <li><strong class="text-theme-accentText font-bold">Keep Cloud Only:</strong> Erase offline local copies and restore your exact account backups.</li>
+                </ul>
+            </div>
+            <div class="flex space-x-3 pt-2">
+                <button onclick="handleCloudMergeChoice('merge')" class="w-1/2 py-2.5 rounded-xl bg-theme-accent hover:bg-theme-accentHover text-xs font-bold text-white transition-all shadow-lg cursor-pointer">Merge Tasks</button>
+                <button onclick="handleCloudMergeChoice('cloud-only')" class="w-1/2 py-2.5 rounded-xl border border-theme-border text-xs font-semibold text-theme-textMuted hover:text-theme-textMain transition-all cursor-pointer">Keep Cloud Only</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FIREBASE LIVE SYNC SDK ENGINE (Loads as modular script block) -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getAuth, signInWithPopup, GoogleAuthProvider, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import { getFirestore, doc, setDoc, getDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        // =========================================================================
+        // [PASTE YOUR FIREBASE CREDENTIALS HERE TO ACTIVATE REAL LIVE SYNC!]
+        // =========================================================================
+        const firebaseConfig = {
+            apiKey: "PLACEHOLDER_API_KEY",
+            authDomain: "PLACEHOLDER_AUTH_DOMAIN",
+            projectId: "PLACEHOLDER_PROJECT_ID",
+            storageBucket: "PLACEHOLDER_STORAGE_BUCKET",
+            messagingSenderId: "PLACEHOLDER_MESSAGING_SENDER_ID",
+            appId: "PLACEHOLDER_APP_ID"
+        };
+
+        let useFirebase = false;
+        let auth, db, googleProvider;
+
+        // Auto-check if configuration has been populated
+        if (firebaseConfig.apiKey !== "PLACEHOLDER_API_KEY") {
+            try {
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+                googleProvider = new GoogleAuthProvider();
+                useFirebase = true;
+                console.log("Tasker Firebase Cloud Engine Initialized successfully.");
+            } catch (err) {
+                console.error("Firebase startup fault: ", err);
+            }
+        }
+
+        function getFormattedDate(date) {
+            const year = date.getFullYear();
+            const month = String(date.getMonth() + 1).padStart(2, '0');
+            const day = String(date.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        }
+
+        function getWeekDates(dateStr) {
+            const baseDate = new Date(dateStr + 'T00:00:00');
+            const dayOfWeek = baseDate.getDay();
+            const weekDates = [];
+            for (let i = 0; i < 7; i++) {
+                const temp = new Date(baseDate);
+                temp.setDate(baseDate.getDate() - dayOfWeek + i);
+                weekDates.push(getFormattedDate(temp));
+            }
+            return weekDates;
+        }
+
+        function getDatesInRange(startDateStr, endDateStr) {
+            const dates = [];
+            let start = new Date(startDateStr + 'T00:00:00');
+            let end = new Date(endDateStr + 'T00:00:00');
+            if (start > end) {
+                const temp = start;
+                start = end;
+                end = temp;
+            }
+            const current = new Date(start);
+            while (current <= end) {
+                dates.push(getFormattedDate(current));
+                current.setDate(current.getDate() + 1);
+            }
+            return dates;
+        }
+
+        function hexToRGBA(hex, alpha) {
+            let c;
+            if(/^#([A-Fa-f0-9]{3}){1,2}$/.test(hex)){
+                c= hex.substring(1).split('');
+                if(c.length== 3){
+                    c= [c[0], c[0], c[1], c[1], c[2], c[2]];
+                }
+                c= '0x'+c.join('');
+                return 'rgba('+[(c>>16)&255, (c>>8)&255, c&255].join(',')+','+alpha+')';
+            }
+            return hex;
+        }
+
+        function escapeHTML(str) {
+            return str.replace(/[&<>'"]/g, 
+                tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag] || tag)
+            );
+        }
+
+        let tasks = JSON.parse(localStorage.getItem('tasker_local_tasks')) || [];
+        let currentTab = 'tasks'; 
+        let taskFilter = 'all'; 
+        let currentFormPriority = 'low'; 
+        let searchQuery = '';
+        let customWeekdays = []; 
+        let customSubtype = 'weekly'; 
+        let currentUser = null; 
+        let tempOfflineTasks = [];
+        let mobileMenuOpen = false;
+
+        // CALENDAR SELECTION STATE
+        let currentDate = new Date(); 
+        let selectedDates = getWeekDates('2026-06-02');
+        let lastSelectedDateStr = '2026-06-02'; 
+        let calendarScope = 'selected'; 
+        let calYear = 2026; 
+        let calMonth = 5;   
+
+        // MINI CALENDARS
+        let miniCalMonth = 5; 
+        let miniCalYear = 2026;
+        let selectedEndDateStr = '';
+        let dueCalMonth = 5;
+        let dueCalYear = 2026;
+        let selectedDueDateStr = '2026-06-02';
+
+        // THEMES
+        let currentAccent = localStorage.getItem('tasker_theme_key') || 'emerald';
+        let currentBase = localStorage.getItem('tasker_theme_base') || 'dark';
+        let customThemeBase = 'dark';
+        let customThemeAccent = '#047857';
+
+        const taskForm = document.getElementById('task-form');
+        const taskInput = document.getElementById('task-input');
+        const taskDateInput = document.getElementById('task-date');
+        const taskContainer = document.getElementById('task-container');
+        const calendarTaskContainer = document.getElementById('calendar-task-container');
+        const calendarGrid = document.getElementById('calendar-grid');
+        const calendarMonthYearLabel = document.getElementById('calendar-month-year');
+        const selectedAgendaTitle = document.getElementById('selected-agenda-title');
+        const calendarSelectedCount = document.getElementById('calendar-selected-count');
+        const progressBar = document.getElementById('progress-bar');
+        const progressText = document.getElementById('progress-text');
+        const searchInput = document.getElementById('search-input');
+        const clearCompletedBtn = document.getElementById('clear-completed-btn');
+
+        const googleLoginBtn = document.getElementById("google-login-btn");
+        if (googleLoginBtn) {
+            googleLoginBtn.addEventListener("click", () => {
+                if (useFirebase) {
+                    signInWithPopup(auth, googleProvider)
+                        .then(async (result) => {
+                            showToast(`Signed in as ${result.user.displayName}`);
+                        })
+                        .catch(err => showToast(`Google Login Error: ${err.message}`));
+                } else {
+                    triggerMockGoogleLogin();
+                    toggleMobileMenu();
+                }
+            });
+        }
+
+        const emailLoginBtn = document.getElementById("email-login-btn");
+        if (emailLoginBtn) {
+            emailLoginBtn.addEventListener("click", () => {
+                if (useFirebase) {
+                    const email = prompt("Please enter your email to sync tasks:");
+                    if (email) showToast("Check your email mailbox for your sync login credentials.");
+                } else {
+                    triggerMockEmailLogin();
+                    toggleMobileMenu();
+                }
+            });
+        }
+
+        const signoutBtn = document.getElementById("signout-btn");
+        if (signoutBtn) {
+            signoutBtn.addEventListener("click", () => {
+                if (useFirebase) {
+                    signOut(auth).then(() => showToast("Signed out."));
+                } else {
+                    performSignOut();
+                }
+            });
+        }
+
+        // REAL-TIME FIRESTORE LISTENER
+        if (useFirebase) {
+            onAuthStateChanged(auth, async (user) => {
+                if (user) {
+                    currentUser = {
+                        email: user.email,
+                        name: user.displayName,
+                        avatar: user.email.charAt(0).toUpperCase()
+                    };
+                    updateAuthSidebarUI();
+
+                    onSnapshot(doc(db, "users", user.uid), (docSnap) => {
+                        if (docSnap.exists()) {
+                            tasks = docSnap.data().tasks || [];
+                            localStorage.setItem('tasker_local_tasks', JSON.stringify(tasks));
+                            renderAll();
+                        }
+                    });
+                } else {
+                    currentUser = null;
+                    updateAuthSidebarUI();
+                    renderAll();
+                }
+            });
+        }
+
+        async function saveToStorage() {
+            localStorage.setItem('tasker_local_tasks', JSON.stringify(tasks));
+            
+            if (useFirebase && auth.currentUser) {
+                try {
+                    await setDoc(doc(db, "users", auth.currentUser.uid), { tasks: tasks }, { merge: true });
+                } catch (err) {
+                    console.error("Firestore Auto-Save Error:", err);
+                }
+            } else if (!useFirebase && currentUser) {
+                const cloudDB = JSON.parse(localStorage.getItem('tasker_cloud_db')) || {};
+                cloudDB[currentUser.email] = tasks;
+                localStorage.setItem('tasker_cloud_db', JSON.stringify(cloudDB));
+            }
+        }
+
+        function toggleMobileMenu() {
+            mobileMenuOpen = !mobileMenuOpen;
+            const container = document.getElementById('sidebar-container');
+            const backdrop = document.getElementById('sidebar-backdrop');
+            if (container && backdrop) {
+                if (mobileMenuOpen) {
+                    container.classList.remove('-translate-x-full');
+                    backdrop.classList.remove('hidden');
+                } else {
+                    container.classList.add('-translate-x-full');
+                    backdrop.classList.add('hidden');
+                }
+            }
+        }
+
+        function toggleThemeDropdown() {
+            const dropdown = document.getElementById('theme-dropdown');
+            if (dropdown) dropdown.classList.toggle('hidden');
+        }
+
+        function toggleLightDarkMode() {
+            currentBase = (currentBase === 'dark') ? 'light' : 'dark';
+            localStorage.setItem('tasker_theme_base', currentBase);
+            applyTheme(currentAccent, currentBase);
+            showToast(`Switched to ${currentBase.toUpperCase()} mode`);
+            renderAll();
+        }
+
+        function restoreTheme() {
+            const savedAccent = localStorage.getItem('tasker_theme_key') || 'emerald';
+            const savedBase = localStorage.getItem('tasker_theme_base') || 'dark';
+            currentAccent = savedAccent;
+            currentBase = savedBase;
+            applyTheme(currentAccent, currentBase);
+        }
+
+        function toggleDueCalDropdown() {
+            const panel = document.getElementById('due-calendar-panel');
+            if (panel) {
+                panel.classList.toggle('hidden');
+                if (!panel.classList.contains('hidden')) renderDueCalendar();
+            }
+        }
+
+        function changeDueCalMonth(direction) {
+            dueCalMonth += direction;
+            if (dueCalMonth < 0) { dueCalMonth = 11; dueCalYear--; }
+            else if (dueCalMonth > 11) { dueCalMonth = 0; dueCalYear++; }
+            renderDueCalendar();
+        }
+
+        function renderDueCalendar() {
+            const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+            const headerEl = document.getElementById('due-cal-month-year');
+            if (headerEl) headerEl.innerText = `${months[dueCalMonth]} ${dueCalYear}`;
+            
+            const firstDayIndex = new Date(dueCalYear, dueCalMonth, 1).getDay();
+            const lastDayDate = new Date(dueCalYear, dueCalMonth + 1, 0).getDate();
+            const prevLastDayDate = new Date(dueCalYear, dueCalMonth, 0).getDate();
+            let gridHTML = '';
+
+            for (let x = firstDayIndex; x > 0; x--) {
+                const dayNum = prevLastDayDate - x + 1;
+                gridHTML += `<div class="p-1 text-[10px] text-theme-textMuted/20 select-none opacity-40">${dayNum}</div>`;
+            }
+            for (let i = 1; i <= lastDayDate; i++) {
+                const dayMonthStr = String(dueCalMonth + 1).padStart(2, '0');
+                const dayStr = String(i).padStart(2, '0');
+                const loopDateStr = `${dueCalYear}-${dayMonthStr}-${dayStr}`;
+                const isSelected = selectedDueDateStr === loopDateStr;
+                const isToday = (loopDateStr === '2026-06-02');
+                let cellClass = "p-1 text-[10px] rounded-md cursor-pointer hover:bg-theme-accentMuted hover:text-theme-accentText transition-all block w-full text-center font-medium text-theme-textMain";
+                if (isSelected) cellClass = "p-1 text-[10px] rounded-md bg-theme-accent text-white font-bold block w-full text-center";
+                else if (isToday) cellClass = "p-1 text-[10px] rounded-md border border-amber-500 bg-amber-500/10 text-amber-500 font-bold block w-full text-center";
+                gridHTML += `<button type="button" onclick="selectDueCalDate('${loopDateStr}')" class="${cellClass}">${i}</button>`;
+            }
+            const gridEl = document.getElementById('due-calendar-grid');
+            if (gridEl) gridEl.innerHTML = gridHTML;
+        }
+
+        function selectDueCalDate(dateStr) {
+            selectedDueDateStr = dateStr;
+            const dateInput = document.getElementById('task-date');
+            if (dateInput) dateInput.value = dateStr;
+            const dObj = new Date(dateStr + 'T00:00:00');
+            const labelEl = document.getElementById('due-date-selected-label');
+            if (labelEl) labelEl.innerText = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric' }).format(dObj);
+            const panel = document.getElementById('due-calendar-panel');
+            if (panel) panel.classList.add('hidden');
+        }
+
+        function toggleMiniCalDropdown() {
+            const panel = document.getElementById('mini-calendar-panel');
+            if (panel) {
+                panel.classList.toggle('hidden');
+                if (!panel.classList.contains('hidden')) renderMiniCalendar();
+            }
+        }
+
+        function changeMiniCalMonth(direction) {
+            miniCalMonth += direction;
+            if (miniCalMonth < 0) { miniCalMonth = 11; miniCalYear--; }
+            else if (miniCalMonth > 11) { miniCalMonth = 0; miniCalYear++; }
+            renderMiniCalendar();
+        }
+
+        function renderMiniCalendar() {
+            const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+            const headerEl = document.getElementById('mini-cal-month-year');
+            if (headerEl) headerEl.innerText = `${months[miniCalMonth]} ${miniCalYear}`;
+            
+            const firstDayIndex = new Date(miniCalYear, miniCalMonth, 1).getDay();
+            const lastDayDate = new Date(miniCalYear, miniCalMonth + 1, 0).getDate();
+            const prevLastDayDate = new Date(miniCalYear, miniCalMonth, 0).getDate();
+            let gridHTML = '';
+
+            for (let x = firstDayIndex; x > 0; x--) {
+                gridHTML += `<div class="p-1 text-[10px] text-theme-textMuted/20 select-none opacity-40">${prevLastDayDate - x + 1}</div>`;
+            }
+            for (let i = 1; i <= lastDayDate; i++) {
+                const dayMonthStr = String(miniCalMonth + 1).padStart(2, '0');
+                const dayStr = String(i).padStart(2, '0');
+                const loopDateStr = `${miniCalYear}-${dayMonthStr}-${dayStr}`;
+                const isSelected = selectedEndDateStr === loopDateStr;
+                const isToday = (loopDateStr === '2026-06-02');
+                let cellClass = "p-1 text-[10px] rounded-md cursor-pointer hover:bg-theme-accentMuted hover:text-theme-accentText transition-all block w-full text-center font-medium text-theme-textMain";
+                if (isSelected) cellClass = "p-1 text-[10px] rounded-md bg-theme-accent text-white font-bold block w-full text-center";
+                else if (isToday) cellClass = "p-1 text-[10px] rounded-md border border-amber-500 bg-amber-500/10 text-amber-500 font-bold block w-full text-center";
+                gridHTML += `<button type="button" onclick="selectMiniCalDate('${loopDateStr}')" class="${cellClass}">${i}</button>`;
+            }
+            const gridEl = document.getElementById('mini-calendar-grid');
+            if (gridEl) gridEl.innerHTML = gridHTML;
+        }
+
+        function selectMiniCalDate(dateStr) {
+            selectedEndDateStr = dateStr;
+            const endDateInput = document.getElementById('task-end-date');
+            if (endDateInput) endDateInput.value = dateStr;
+            const dObj = new Date(dateStr + 'T00:00:00');
+            const labelEl = document.getElementById('mini-cal-selected-label');
+            if (labelEl) labelEl.innerText = `Until ${new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric' }).format(dObj)}`;
+            const panel = document.getElementById('mini-calendar-panel');
+            if (panel) panel.classList.add('hidden');
+        }
+
+        function clearMiniCalSelection() {
+            selectedEndDateStr = '';
+            const endDateInput = document.getElementById('task-end-date');
+            if (endDateInput) endDateInput.value = '';
+            const labelEl = document.getElementById('mini-cal-selected-label');
+            if (labelEl) labelEl.innerText = 'No End Date Selected';
+            const panel = document.getElementById('mini-calendar-panel');
+            if (panel) panel.classList.add('hidden');
+        }
+
+        function selectRepeatOption(val, label) {
+            const repeatInput = document.getElementById('task-repeat');
+            if (repeatInput) repeatInput.value = val;
+            const repeatLabel = document.getElementById('repeat-selected-label');
+            if (repeatLabel) repeatLabel.innerText = label;
+            const repeatPanel = document.getElementById('repeat-dropdown-panel');
+            if (repeatPanel) repeatPanel.classList.add('hidden');
+            toggleCustomDaysPanel(val);
+        }
+
+        function toggleRepeatDropdown() {
+            const panel = document.getElementById('repeat-dropdown-panel');
+            if (panel) panel.classList.toggle('hidden');
+        }
+
+        function toggleCustomTypeDropdown() {
+            const panel = document.getElementById('custom-type-panel');
+            if (panel) panel.classList.toggle('hidden');
+        }
+
+        function toggleCustomDaysPanel(val) {
+            const endDateWrapper = document.getElementById('end-date-wrapper');
+            const customDaysWrapper = document.getElementById('custom-days-wrapper');
+            if (endDateWrapper) endDateWrapper.classList.toggle('hidden', val === 'none');
+            if (customDaysWrapper) customDaysWrapper.classList.toggle('hidden', val !== 'custom');
+            if (val === 'none') clearMiniCalSelection();
+        }
+
+        function toggleCustomWeekday(idx) {
+            const btn = document.getElementById(`c-day-${idx}`);
+            if (!btn) return;
+            const index = customWeekdays.indexOf(idx);
+            if (index > -1) {
+                customWeekdays.splice(index, 1);
+                btn.className = "py-1 text-xs rounded bg-theme-card text-theme-textMuted border border-theme-border font-medium hover:border-theme-accent transition-all cursor-pointer";
+            } else {
+                customWeekdays.push(idx);
+                btn.className = "py-1 text-xs rounded bg-theme-accentMuted text-theme-accentText border border-theme-accent font-bold transition-all cursor-pointer";
+            }
+        }
+
+        function toggleCustomSubtype(val) {
+            customSubtype = val;
+            const weeklyPanel = document.getElementById('custom-weekly-panel');
+            const monthlyPanel = document.getElementById('custom-monthly-panel');
+            const intervalPanel = document.getElementById('custom-interval-panel');
+            if (weeklyPanel) weeklyPanel.classList.toggle('hidden', val !== 'weekly');
+            if (monthlyPanel) monthlyPanel.classList.toggle('hidden', val !== 'monthly');
+            if (intervalPanel) intervalPanel.classList.toggle('hidden', val !== 'interval');
+        }
+
+        function clearCompleted() {
+            tasks = tasks.filter(t => !t.completed);
+            saveToStorage();
+            showToast('Purged completed tasks!');
+            renderAll();
+        }
+
+        function handleSearch(query) {
+            searchQuery = query.toLowerCase().trim();
+            render();
+        }
+
+        function setFormPriority(prio) {
+            currentFormPriority = prio;
+            const priorities = ['low', 'med', 'high'];
+            priorities.forEach(p => {
+                const btn = document.getElementById(`prio-${p}`);
+                if (btn) {
+                    if (p === prio) {
+                        if (p === 'low') btn.className = "h-8 text-[10px] font-bold rounded-lg transition-all bg-theme-accentMuted text-theme-accentText border border-transparent cursor-pointer focus:outline-none";
+                        else if (p === 'med') btn.className = "h-8 text-[10px] font-bold rounded-lg transition-all bg-amber-500/10 text-amber-500 border border-transparent cursor-pointer focus:outline-none";
+                        else if (p === 'high') btn.className = "h-8 text-[10px] font-bold rounded-lg transition-all bg-rose-500/10 text-rose-500 border border-transparent cursor-pointer focus:outline-none";
+                    } else {
+                        btn.className = "h-8 text-[10px] font-bold rounded-lg transition-all text-theme-textMuted border border-transparent cursor-pointer focus:outline-none";
+                    }
+                }
+            });
+        }
+
+        function selectCustomType(val) {
+            const customTypeInput = document.getElementById('custom-type');
+            if (customTypeInput) customTypeInput.value = val;
+            
+            const labels = { weekly: 'Certain Days of Week', monthly: 'Day of the Month (e.g. 7th)', interval: 'Interval' };
+            const typeLabel = document.getElementById('custom-type-label');
+            if (typeLabel) typeLabel.innerText = labels[val];
+            
+            const typePanel = document.getElementById('custom-type-panel');
+            if (typePanel) typePanel.classList.add('hidden');
+            
+            const weeklyPanel = document.getElementById('custom-weekly-panel');
+            const monthlyPanel = document.getElementById('custom-monthly-panel');
+            const intervalPanel = document.getElementById('custom-interval-panel');
+            
+            if (weeklyPanel) weeklyPanel.classList.toggle('hidden', val !== 'weekly');
+            if (monthlyPanel) monthlyPanel.classList.toggle('hidden', val !== 'monthly');
+            if (intervalPanel) intervalPanel.classList.toggle('hidden', val !== 'interval');
+        }
+
+        function handleTaskSubmit(event) {
+            event.preventDefault();
+            const text = taskInput ? taskInput.value.trim() : '';
+            const dateVal = document.getElementById('task-date') ? document.getElementById('task-date').value : '';
+            const repeatVal = document.getElementById('task-repeat') ? document.getElementById('task-repeat').value : '';
+            const endDateVal = document.getElementById('task-end-date') ? document.getElementById('task-end-date').value : '';
+            const customTypeVal = document.getElementById('custom-type') ? document.getElementById('custom-type').value : '';
+            const customMonthlyDayVal = document.getElementById('custom-monthly-day') ? document.getElementById('custom-monthly-day').value : '';
+            const intervalVal = document.getElementById('custom-interval') ? document.getElementById('custom-interval').value : '';
+            const intervalUnitVal = document.getElementById('custom-interval-unit') ? document.getElementById('custom-interval-unit').value : '';
+            if (!text) return;
+
+            const newTask = {
+                id: crypto.randomUUID(),
+                text: text,
+                completed: false,
+                date: dateVal || '2026-06-02',
+                repeat: repeatVal,
+                endDate: (repeatVal !== 'none' && endDateVal) ? endDateVal : null,
+                customType: repeatVal === 'custom' ? customTypeVal : null,
+                repeatDays: (repeatVal === 'custom' && customTypeVal === 'weekly') ? [...customWeekdays] : null,
+                customMonthlyDay: (repeatVal === 'custom' && customTypeVal === 'monthly') ? customMonthlyDayVal : null,
+                customInterval: repeatVal === 'custom' ? intervalVal : 1,
+                customIntervalUnit: repeatVal === 'custom' ? intervalUnitVal : 'days',
+                completedDates: [],
+                priority: currentFormPriority
+            };
+            tasks.push(newTask);
+            saveToStorage();
+
+            if (taskInput) taskInput.value = '';
+            selectedDueDateStr = '2026-06-02';
+            const tDate = document.getElementById('task-date');
+            if (tDate) tDate.value = '2026-06-02';
+            const labelEl = document.getElementById('due-date-selected-label');
+            if (labelEl) labelEl.innerText = 'June 2, 2026';
+            clearMiniCalSelection();
+            setFormPriority('low');
+            selectRepeatOption('none', 'No Repeat');
+            selectCustomType('weekly');
+            const cInterval = document.getElementById('custom-interval');
+            if (cInterval) cInterval.value = '1';
+            customWeekdays = [];
+            for (let idx = 0; idx < 7; idx++) {
+                const dBtn = document.getElementById(`c-day-${idx}`);
+                if (dBtn) dBtn.className = "py-1 text-xs rounded bg-theme-card text-theme-textMuted border border-theme-border font-medium hover:border-theme-accent transition-all cursor-pointer";
+            }
+            showToast('Task added successfully!');
+            renderAll();
+        }
+
+        function toggleTaskCompletion(id, specificDateStr) {
+            tasks = tasks.map(task => {
+                if (task.id === id) {
+                    if (task.repeat && task.repeat !== 'none') {
+                        const idx = task.completedDates.indexOf(specificDateStr);
+                        if (idx > -1) {
+                            task.completedDates.splice(idx, 1);
+                            showToast('Recurring instance reactivated.');
+                        } else {
+                            task.completedDates.push(specificDateStr);
+                            showToast('Instance completed! 🎉');
+                        }
+                    } else {
+                        task.completed = !task.completed;
+                        showToast(task.completed ? 'Completed! Keep it up 🎉' : 'Task reactivated.');
+                    }
+                }
+                return task;
+            });
+            saveToStorage();
+            renderAll();
+        }
+
+        function deleteTask(id) {
+            tasks = tasks.filter(task => task.id !== id);
+            saveToStorage();
+            showToast('Task deleted.');
+            renderAll();
+        }
+
+        function render() {
+            updateProgressMetrics();
+            const hasCompleted = tasks.some(t => t.completed || (t.completedDates && t.completedDates.length > 0));
+            if (clearCompletedBtn) clearCompletedBtn.classList.toggle('hidden', !hasCompleted);
+
+            let filteredTasks = tasks;
+            if (taskFilter === 'active') filteredTasks = tasks.filter(t => !t.completed);
+            else if (taskFilter === 'completed') filteredTasks = tasks.filter(t => t.completed || (t.completedDates && t.completedDates.length > 0));
+
+            if (searchQuery) filteredTasks = filteredTasks.filter(t => t.text.toLowerCase().includes(searchQuery));
+
+            if (filteredTasks.length === 0) {
+                let emptyMsg = "Capture tasks to load objectives panel.";
+                if (taskFilter === 'active') emptyMsg = "Hooray! No active pending tasks.";
+                if (taskFilter === 'completed') emptyMsg = "No completed tasks yet. Finish some items!";
+                if (searchQuery) emptyMsg = "No tasks found matching your search term.";
+                if (taskContainer) {
+                    taskContainer.innerHTML = `<div class="text-center py-12 px-4 border-2 border-dashed border-theme-border rounded-2xl bg-theme-card/20"><svg class="mx-auto h-10 w-10 text-theme-textMuted" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg><h3 class="mt-3 text-sm font-medium text-theme-textMain font-display">No Tasks Found</h3><p class="mt-1 text-xs text-theme-textMuted">${emptyMsg}</p></div>`;
+                }
+                return;
+            }
+
+            if (taskContainer) {
+                taskContainer.innerHTML = filteredTasks.map(task => {
+                    const formattedDate = task.date ? new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric' }).format(new Date(task.date + 'T00:00:00')) : '';
+                    const taskOverdue = !task.completed && isOverdue(task.date);
+                    const isCompletedToday = isTaskCompletedOnDate(task, '2026-06-02');
+                    const cardBG = isCompletedToday ? 'bg-theme-bg/50 border-theme-border/60 opacity-75 shadow-sm' : 'bg-theme-card border-theme-border shadow-sm hover:border-theme-accent/50';
+
+                    return `<div class="group flex items-center justify-between p-4 rounded-xl border transition-all duration-200 ${cardBG}"><div class="flex items-center space-x-3 overflow-hidden mr-2"><button onclick="toggleTaskCompletion('${task.id}', '2026-06-02')" class="w-5 h-5 rounded-md border flex items-center justify-center transition-all flex-shrink-0 cursor-pointer focus:outline-none focus:ring-0 ${isCompletedToday ? 'bg-theme-accent border-theme-accent text-white' : 'border-theme-border bg-theme-bg hover:border-theme-accent text-transparent'}"><svg class="w-3.5 h-3.5 stroke-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg></button><div class="flex flex-col min-w-0"><span class="text-sm font-medium transition-all ${isCompletedToday ? 'line-through text-theme-textMuted' : 'text-theme-textMain'} truncate">${escapeHTML(task.text)}</span><div class="flex items-center space-x-2 mt-1 flex-wrap gap-y-1">${getPriorityBadgeMarkup(task.priority)}${getRepeatBadgeMarkup(task)}${formattedDate ? `<span class="text-[9px] font-semibold flex items-center space-x-1 ${taskOverdue ? 'text-rose-500 font-bold' : 'text-theme-textMuted'}"><span>${formattedDate.toUpperCase()}</span>${taskOverdue ? `<span class="ml-1 text-[8px] bg-rose-500/10 border border-rose-500/20 px-1 py-0.2 rounded font-bold uppercase tracking-wider">OVERDUE</span>` : ''}</span>` : ''}</div></div></div><button onclick="deleteTask('${task.id}')" class="text-theme-textMuted hover:text-red-400 p-1.5 rounded-lg hover:bg-theme-bg transition-colors flex-shrink-0 cursor-pointer flex items-center justify-center focus:outline-none focus:ring-0"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg></button></div>`;
+                }).join('');
+            }
+        }
+
+        function renderCalendar() {
+            updateProgressMetrics();
+            const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+            if (calendarMonthYearLabel) calendarMonthYearLabel.innerText = `${months[calMonth]} ${calYear}`;
+            const firstDayIndex = new Date(calYear, calMonth, 1).getDay();
+            const lastDayDate = new Date(calYear, calMonth + 1, 0).getDate();
+            const prevLastDayDate = new Date(calYear, calMonth, 0).getDate();
+            let gridHTML = '';
+
+            for (let x = firstDayIndex; x > 0; x--) {
+                gridHTML += `<div class="h-16 bg-theme-bg/20 text-theme-textMuted/40 rounded-lg flex flex-col justify-between p-1.5 text-xs opacity-30 select-none"><span>${prevLastDayDate - x + 1}</span></div>`;
+            }
+            for (let i = 1; i <= lastDayDate; i++) {
+                const dayMonthStr = String(calMonth + 1).padStart(2, '0');
+                const dayStr = String(i).padStart(2, '0');
+                const loopDateStr = `${calYear}-${dayMonthStr}-${dayStr}`;
+                const dayTasks = tasks.filter(t => isTaskOnDate(t, loopDateStr));
+                const isSelected = selectedDates.includes(loopDateStr);
+                const isToday = (loopDateStr === '2026-06-02');
+
+                let cellClass = "h-16 bg-theme-card border border-theme-border rounded-lg flex flex-col justify-between p-1.5 text-xs cursor-pointer hover:border-theme-accent transition-all relative outline-none ring-0";
+                if (isSelected) cellClass = "h-16 bg-theme-accentMuted text-theme-textMain border-2 border-theme-accent rounded-lg flex flex-col justify-between p-1.5 text-xs cursor-pointer transition-all outline-none ring-0 font-semibold";
+                else if (isToday) cellClass = "h-16 bg-theme-accentMuted/30 border-2 border-dashed border-theme-accent rounded-lg flex flex-col justify-between p-1.5 text-xs cursor-pointer hover:border-theme-accent transition-all font-bold outline-none ring-0";
+
+                let dotsHTML = '';
+                if (dayTasks.length > 0) {
+                    dotsHTML = `<div class="flex items-center justify-center space-x-1 mt-1 max-w-full overflow-hidden">${dayTasks.map(t => {
+                        const dotColor = isTaskCompletedOnDate(t, loopDateStr) ? 'bg-zinc-600' : 'bg-theme-accent';
+                        return `<span class="w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-white' : dotColor}"></span>`;
+                    }).slice(0, 4).join('')}</div>`;
+                }
+                gridHTML += `<div onclick="toggleCalendarDate('${loopDateStr}', event)" class="${cellClass}"><div class="flex items-center justify-between"><span class="${isToday || isSelected ? 'text-theme-accentText' : 'text-theme-textMain'}">${i}</span>${isToday ? `<span class="text-[8px] bg-theme-accent text-white px-1 rounded-sm uppercase tracking-widest font-black scale-90 origin-right font-display">Today</span>` : ''}</div>${dotsHTML}</div>`;
+            }
+            if (calendarGrid) calendarGrid.innerHTML = gridHTML;
+            renderCalendarAgenda();
+        }
+
+        function toggleCalendarDate(dateStr, event) {
+            if (event && event.shiftKey && lastSelectedDateStr) selectedDates = getDatesInRange(lastSelectedDateStr, dateStr);
+            else { selectedDates = [dateStr]; lastSelectedDateStr = dateStr; }
+            renderCalendar();
+        }
+
+        function selectFullMonth() {
+            const lastDayDate = new Date(calYear, calMonth + 1, 0).getDate();
+            const tempDates = [];
+            const dayMonthStr = String(calMonth + 1).padStart(2, '0');
+            for (let i = 1; i <= lastDayDate; i++) tempDates.push(`${calYear}-${dayMonthStr}-${String(i).padStart(2, '0')}`);
+            selectedDates = tempDates;
+            renderCalendar();
+        }
+
+        function clearSelectedDates() {
+            selectedDates = ['2026-06-02'];
+            lastSelectedDateStr = '2026-06-02';
+            renderCalendar();
+        }
+
+        function focusToday() {
+            calMonth = 5; calYear = 2026;
+            selectedDates = getWeekDates('2026-06-02');
+            lastSelectedDateStr = '2026-06-02';
+            renderCalendar();
+        }
+
+        function changeMonth(direction) {
+            calMonth += direction;
+            if (calMonth < 0) { calMonth = 11; calYear--; }
+            else if (calMonth > 11) { calMonth = 0; calYear++; }
+            renderCalendar();
+        }
+
+        function changeCalendarScope(scope) {
+            calendarScope = scope;
+            ['selected', 'week', 'month', 'all'].forEach(s => {
+                const scopeBtn = document.getElementById(`scope-${s}`);
+                if (scopeBtn) {
+                    scopeBtn.className = s === scope ? "w-1/4 py-1.5 text-center rounded-lg bg-theme-accent text-white font-bold transition-all cursor-pointer shadow-sm" : "w-1/4 py-1.5 text-center rounded-lg hover:text-theme-textMain transition-all cursor-pointer";
+                }
+            });
+            renderCalendar();
+        }
+
+        function renderCalendarAgenda() {
+            const scopeDates = getScopeDates();
+            if (calendarSelectedCount) {
+                calendarSelectedCount.innerText = calendarScope === 'selected' ? `${selectedDates.length} Days Highlighted` : (calendarScope === 'week' ? `7 Days (Weekly outlook)` : (calendarScope === 'month' ? `Monthly Grid Coverage` : `All Workspaces`));
+            }
+            if (selectedAgendaTitle) selectedAgendaTitle.innerText = `History`;
+
+            let agendaTasks = [];
+            tasks.forEach(task => {
+                if (calendarScope === 'all') agendaTasks.push({ task, dateStr: task.date });
+                else {
+                    scopeDates.forEach(dateStr => {
+                        if (isTaskOnDate(task, dateStr) && !agendaTasks.some(item => item.task.id === task.id && item.dateStr === dateStr)) {
+                            agendaTasks.push({ task, dateStr });
+                        }
+                    });
+                }
+            });
+
+            agendaTasks.sort((a, b) => {
+                const aComp = isTaskCompletedOnDate(a.task, a.dateStr);
+                const bComp = isTaskCompletedOnDate(b.task, b.dateStr);
+                return aComp !== bComp ? (aComp ? 1 : -1) : a.dateStr.localeCompare(b.dateStr);
+            });
+
+            if (agendaTasks.length === 0) {
+                if (calendarTaskContainer) {
+                    calendarTaskContainer.innerHTML = `<div class="text-center py-8 px-4 border border-dashed border-theme-border rounded-xl bg-theme-card/10"><p class="text-xs text-theme-textMuted font-sans">No tasks scheduled inside view range.</p></div>`;
+                }
+                return;
+            }
+
+            if (calendarTaskContainer) {
+                calendarTaskContainer.innerHTML = agendaTasks.map(({ task, dateStr }) => {
+                    const isCompleted = isTaskCompletedOnDate(task, dateStr);
+                    const formatted = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric' }).format(new Date(dateStr + 'T00:00:00'));
+                    const cardBG = isCompleted ? 'bg-theme-bg/50 border-theme-border/60 opacity-75 shadow-sm' : 'bg-theme-card border-theme-border shadow-sm hover:border-theme-accent/50';
+
+                    return `<div class="group flex items-center justify-between p-3.5 rounded-xl border transition-all duration-200 ${cardBG}"><div class="flex items-center space-x-3 min-w-0"><button onclick="toggleTaskCompletion('${task.id}', '${dateStr}')" class="w-5 h-5 rounded-md border flex items-center justify-center transition-all flex-shrink-0 cursor-pointer focus:outline-none"><svg class="w-3.5 h-3.5 stroke-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg></button><div class="flex flex-col min-w-0"><span class="text-xs font-semibold transition-all truncate ${isCompleted ? 'line-through text-theme-textMuted' : 'text-theme-textMain'}">${escapeHTML(task.text)}</span><div class="flex items-center space-x-2 mt-1">${getPriorityBadgeMarkup(task.priority)}${getRepeatBadgeMarkup(task)}<span class="text-[9px] font-bold text-theme-textMuted bg-theme-bg px-1.5 py-0.5 rounded border border-theme-border uppercase font-display">${formatted}</span></div></div></div><button onclick="deleteTask('${task.id}')" class="text-theme-textMuted hover:text-red-400 p-1.5 rounded-lg hover:bg-theme-bg transition-colors flex-shrink-0 cursor-pointer focus:outline-none"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg></button></div>`;
+                }).join('');
+            }
+        }
+
+        function applyTheme(accent, base) {
+            const r = document.documentElement;
+            if (!r) return;
+            
+            // 1. Contrast background configurations
+            if (base === 'dark') {
+                r.style.setProperty('--color-bg', '#09090b');
+                r.style.setProperty('--color-card', '#18181b');
+                r.style.setProperty('--color-border', '#27272a');
+                r.style.setProperty('--color-text-main', '#f4f4f5');
+                r.style.setProperty('--color-text-muted', '#a1a1aa');
+                r.style.setProperty('--color-sidebar', '#0f0f11');
+            } else {
+                r.style.setProperty('--color-bg', '#f8fafc');
+                r.style.setProperty('--color-card', '#ffffff');
+                r.style.setProperty('--color-border', '#e2e8f0');
+                r.style.setProperty('--color-text-main', '#0f172a');
+                r.style.setProperty('--color-text-muted', '#64748b');
+                r.style.setProperty('--color-sidebar', '#f1f5f9');
+            }
+
+            // 2. Resolve Accent Selection
+            let accentColor = '#047857'; // Default dark green
+            let hoverColor = '#065f46';
+            let mutedColor = 'rgba(4, 120, 87, 0.1)';
+            let textColor = '#34d399';
+
+            if (accent === 'emerald') {
+                accentColor = '#047857';
+                hoverColor = '#065f46';
+                mutedColor = 'rgba(4, 120, 87, 0.15)';
+                textColor = (base === 'dark') ? '#34d399' : '#047857';
+            } else if (accent === 'indigo') {
+                accentColor = '#4f46e5';
+                hoverColor = '#4338ca';
+                mutedColor = 'rgba(79, 70, 229, 0.15)';
+                textColor = '#4f46e5';
+            } else if (accent === 'orange') {
+                accentColor = '#f97316';
+                hoverColor = '#ea580c';
+                mutedColor = 'rgba(249, 115, 22, 0.15)';
+                textColor = (base === 'dark') ? '#fb923c' : '#ea580c';
+            } else if (accent === 'purple') {
+                accentColor = '#a855f7';
+                hoverColor = '#9333ea';
+                mutedColor = 'rgba(168, 85, 247, 0.15)';
+                textColor = (base === 'dark') ? '#c084fc' : '#9333ea';
+            } else if (accent === 'rose') {
+                accentColor = '#f43f5e';
+                hoverColor = '#e11d48';
+                mutedColor = 'rgba(244, 63, 94, 0.15)';
+                textColor = (base === 'dark') ? '#fb7185' : '#e11d48';
+            } else if (accent === 'custom') {
+                const config = JSON.parse(localStorage.getItem('tasker_custom_theme_config'));
+                if (config) {
+                    accentColor = config.accent;
+                    hoverColor = config.accent;
+                    mutedColor = hexToRGBA(config.accent, 0.15);
+                    textColor = config.accent;
+                }
+            }
+
+            r.style.setProperty('--color-accent', accentColor);
+            r.style.setProperty('--color-accent-hover', hoverColor);
+            r.style.setProperty('--color-accent-muted', mutedColor);
+            r.style.setProperty('--color-accent-text', textColor);
+
+            // 3. Sync theme active labels (with null checks)
+            const activeLabelEl = document.getElementById('theme-active-label');
+            const activeDotEl = document.getElementById('theme-active-dot');
+            const labels = {
+                emerald: 'Emerald',
+                indigo: 'Indigo',
+                orange: 'Cyber Sunset',
+                purple: 'Amethyst Orchid',
+                rose: 'Steel Crimson',
+                custom: 'Custom Theme'
+            };
+            if (activeLabelEl) activeLabelEl.innerText = labels[accent] || 'Emerald';
+            if (activeDotEl) activeDotEl.style.backgroundColor = accentColor;
+
+            // 4. Update Contrast Mode toggle button styles (with null checks)
+            const toggleText = document.getElementById('light-dark-toggle-text');
+            const toggleIcon = document.getElementById('light-dark-toggle-icon');
+
+            if (base === 'dark') {
+                if (toggleText) toggleText.innerText = 'Light Mode';
+                if (toggleIcon) {
+                    toggleIcon.innerHTML = `
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"></path>
+                    `;
+                }
+            } else {
+                if (toggleText) toggleText.innerText = 'Dark Mode';
+                if (toggleIcon) {
+                    toggleIcon.innerHTML = `
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                    `;
+                }
+            }
+
+            // Sync Today button color directly in the calendar header (with null check)
+            const calTodayBtn = document.getElementById('cal-today-btn');
+            if (calTodayBtn) {
+                calTodayBtn.style.color = accentColor;
+                calTodayBtn.style.borderColor = accentColor;
+            }
+        }
+
+        function switchTab(tab) {
+            currentTab = tab;
+            const tabTasksBtn = document.getElementById('tab-tasks-btn');
+            if (tabTasksBtn) {
+                tabTasksBtn.className = tab === 'tasks' ? "w-1/2 flex items-center justify-center py-2.5 px-3 rounded-lg text-sm font-semibold transition-all duration-200 bg-theme-accent text-white shadow-sm cursor-pointer" : "w-1/2 flex items-center justify-center py-2.5 px-3 rounded-lg text-sm font-semibold text-theme-textMuted hover:text-theme-textMain transition-all duration-200 cursor-pointer";
+            }
+            const tabCalendarBtn = document.getElementById('tab-calendar-btn');
+            if (tabCalendarBtn) {
+                tabCalendarBtn.className = tab === 'calendar' ? "w-1/2 flex items-center justify-center py-2.5 px-3 rounded-lg text-sm font-semibold transition-all duration-200 bg-theme-accent text-white shadow-sm cursor-pointer" : "w-1/2 flex items-center justify-center py-2.5 px-3 rounded-lg text-sm font-semibold text-theme-textMuted hover:text-theme-textMain transition-all duration-200 cursor-pointer";
+            }
+            const tasksSec = document.getElementById('tasks-section');
+            if (tasksSec) tasksSec.classList.toggle('hidden', tab !== 'tasks');
+            const calSec = document.getElementById('calendar-section');
+            if (calSec) calSec.classList.toggle('hidden', tab !== 'calendar');
+            renderAll();
+        }
+
+        function setFilter(filter) {
+            taskFilter = filter;
+            ['all', 'active', 'completed'].forEach(f => {
+                const btn = document.getElementById(`filter-${f}`);
+                if (btn) {
+                    btn.className = f === filter ? "w-1/3 py-2 text-xs font-bold rounded-lg transition-all bg-theme-accent text-white shadow-sm cursor-pointer" : "w-1/3 py-2 text-xs font-semibold text-theme-textMuted hover:text-theme-textMain transition-all cursor-pointer";
+                }
+            });
+            render();
+        }
+
+        function setTheme(accentKey, label) {
+            currentAccent = accentKey;
+            localStorage.setItem('tasker_theme_key', accentKey);
+            const dropdown = document.getElementById('theme-dropdown');
+            if (dropdown) dropdown.classList.add('hidden');
+            applyTheme(currentAccent, currentBase);
+            showToast(`Applied ${label} theme`);
+            renderAll();
+        }
+
+        function openCustomThemeModal() {
+            const dropdown = document.getElementById('theme-dropdown');
+            if (dropdown) dropdown.classList.add('hidden');
+            const modal = document.getElementById('custom-theme-modal');
+            if (modal) modal.classList.remove('hidden');
+        }
+
+        function closeCustomThemeModal() {
+            const modal = document.getElementById('custom-theme-modal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function setCustomBase(base) {
+            customThemeBase = base;
+            const darkBtn = document.getElementById('custom-base-dark');
+            if (darkBtn) {
+                darkBtn.className = base === 'dark' ? "py-1.5 text-xs font-bold rounded-lg transition-all cursor-pointer bg-theme-card text-theme-accentText border border-theme-border" : "py-1.5 text-xs font-bold rounded-lg transition-all cursor-pointer text-theme-textMuted";
+            }
+            const lightBtn = document.getElementById('custom-base-light');
+            if (lightBtn) {
+                lightBtn.className = base === 'light' ? "py-1.5 text-xs font-bold rounded-lg transition-all cursor-pointer bg-theme-card text-theme-accentText border border-theme-border" : "py-1.5 text-xs font-bold rounded-lg transition-all cursor-pointer text-theme-textMuted";
+            }
+        }
+
+        function setCustomAccent(color) {
+            customThemeAccent = color;
+            const picker = document.getElementById('custom-accent-picker');
+            if (picker) picker.value = color;
+        }
+
+        function saveAndApplyCustomTheme() {
+            const config = { base: customThemeBase, accent: customThemeAccent };
+            localStorage.setItem('tasker_custom_theme_config', JSON.stringify(config));
+            closeCustomThemeModal();
+            currentAccent = 'custom';
+            currentBase = customThemeBase;
+            localStorage.setItem('tasker_theme_key', 'custom');
+            localStorage.setItem('tasker_theme_base', customThemeBase);
+            applyTheme(currentAccent, currentBase);
+            showToast('Applied Custom Theme');
+            renderAll();
+        }
+
+        function performSignOut() {
+            currentUser = null;
+            localStorage.removeItem('tasker_current_user');
+            updateAuthSidebarUI();
+            showToast('Signed out.');
+            renderAll();
+        }
+
+        function updateAuthSidebarUI() {
+            const unloggedPanel = document.getElementById('auth-unlogged-panel');
+            if (unloggedPanel) unloggedPanel.classList.toggle('hidden', currentUser !== null);
+            const loggedPanel = document.getElementById('auth-logged-panel');
+            if (loggedPanel) loggedPanel.classList.toggle('hidden', currentUser === null);
+            if (currentUser) {
+                const uAvatar = document.getElementById('user-avatar');
+                if (uAvatar) uAvatar.innerText = currentUser.avatar;
+                const uName = document.getElementById('user-display-name');
+                if (uName) uName.innerText = currentUser.name;
+                const uEmail = document.getElementById('user-display-email');
+                if (uEmail) uEmail.innerText = currentUser.email;
+            }
+        }
+
+        // EXPOSE ALL FUNCTIONS TO WINDOW CONTEXT
+        window.toggleMobileMenu = toggleMobileMenu;
+        window.toggleThemeDropdown = toggleThemeDropdown;
+        window.setTheme = setTheme;
+        window.toggleLightDarkMode = toggleLightDarkMode;
+        window.openCustomThemeModal = openCustomThemeModal;
+        window.closeCustomThemeModal = closeCustomThemeModal;
+        window.setCustomBase = setCustomBase;
+        window.setCustomAccent = setCustomAccent;
+        window.saveAndApplyCustomTheme = saveAndApplyCustomTheme;
+        window.triggerMockGoogleLogin = triggerMockGoogleLogin;
+        window.triggerMockEmailLogin = triggerMockEmailLogin;
+        window.closeAuthModal = closeAuthModal;
+        window.handleAuthSubmit = handleAuthSubmit;
+        window.handleCloudMergeChoice = handleCloudMergeChoice;
+        window.performSignOut = performSignOut;
+        window.toggleDueCalDropdown = toggleDueCalDropdown;
+        window.changeDueCalMonth = changeDueCalMonth;
+        window.selectDueCalDate = selectDueCalDate;
+        window.toggleRepeatDropdown = toggleRepeatDropdown;
+        window.selectRepeatOption = selectRepeatOption;
+        window.toggleCustomTypeDropdown = toggleCustomTypeDropdown;
+        window.selectCustomType = selectCustomType;
+        window.toggleCustomSubtype = toggleCustomSubtype;
+        window.toggleCustomWeekday = toggleCustomWeekday;
+        window.setFormPriority = setFormPriority;
+        window.switchTab = switchTab;
+        window.setFilter = setFilter;
+        window.toggleCalendarDate = toggleCalendarDate;
+        window.selectFullMonth = selectFullMonth;
+        window.clearSelectedDates = clearSelectedDates;
+        window.focusToday = focusToday;
+        window.changeMonth = changeMonth;
+        window.changeCalendarScope = changeCalendarScope;
+        window.toggleMiniCalDropdown = toggleMiniCalDropdown;
+        window.changeMiniCalMonth = changeMiniCalMonth;
+        window.selectMiniCalDate = selectMiniCalDate;
+        window.clearMiniCalSelection = clearMiniCalSelection;
+        window.triggerAppInstall = triggerAppInstall;
+        window.closeInstallInstructions = closeInstallInstructions;
+        window.handleTaskSubmit = handleTaskSubmit;
+        window.toggleTaskCompletion = toggleTaskCompletion;
+        window.deleteTask = deleteTask;
+        window.clearCompleted = clearCompleted;
+        window.handleSearch = handleSearch;
+
+        // INITIAL DEPLOYMENT ON DOM CONTENT LOADED
+        window.addEventListener('DOMContentLoaded', () => {
+            restoreTheme();
+            updateAuthSidebarUI();
+            renderDueCalendar();
+            renderMiniCalendar();
+            renderAll();
+        });
+    </script>
+</body>
+</html>
